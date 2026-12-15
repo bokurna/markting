@@ -251,6 +251,30 @@ footer .brand img{height:40px}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.work img,.vcard img,.btn,.ct{transition:none}}
 
+
+/* منتجاتنا */
+.prods{display:grid;gap:18px;grid-template-columns:repeat(4,1fr)}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s,box-shadow .25s;min-width:0}
+.pc:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
+.pc-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0B0B0B}
+.pc-media>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .pc-media>img{transform:scale(1.06)}
+.pc-media svg{width:100%;height:100%;display:block}
+.pc-body{display:flex;flex-direction:column;gap:6px;flex:1;padding:20px 22px 24px}
+.pc-num{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--accent)}
+.pc h3{font-size:26px}
+.pc p{margin:0;flex:1;color:var(--mute);font-size:15.5px;line-height:1.75}
+.pc-go{align-self:flex-start;margin-top:12px;padding-bottom:1px;font-weight:600;border-bottom:2px solid var(--accent)}
+.pc-art.vid{background:#0B0B0B}
+.pc-art .blob{position:absolute;display:block;border-radius:50%;filter:blur(28px)}
+.pc-art .blob.a{width:70%;aspect-ratio:1;left:-18%;top:-34%;background:#C17B55}
+.pc-art .blob.b{width:76%;aspect-ratio:1;right:-26%;bottom:-48%;background:#C17B55}
+.pc-art .blob.r{width:130%;aspect-ratio:1;left:30%;top:36%;border:34px solid #728A86;background:transparent}
+.pc-art .play{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:64px;height:64px;transition:transform .3s}
+.pc:hover .pc-art .play{transform:translate(-50%,-50%) scale(1.12)}
+@media (max-width:1100px){.prods{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.prods{grid-template-columns:1fr}}
+
 /* ===== مقدمة متحركة ===== */
 .intro{display:none}
 .intro-on .intro{display:grid}
@@ -368,13 +392,15 @@ footer .brand img{height:40px}
       <a class="btn" href="#request">حدد ميزانيتك</a>
       <a class="btn line" href="#works">شاهد أعمالنا</a>
     </div>
-    <div class="tags" aria-label="خدماتنا"><span>تصوير</span><span>مونتاج</span><span>تصميم</span><span>نشر</span><span>موقع إلكتروني</span></div>
+    <div class="tags" aria-label="خدماتنا"><span>تصوير</span><span>مونتاج</span><span>تصميم</span><span>نشر</span><span>موقع إلكتروني</span><span>تطبيقات وبرامج</span></div>
     <div class="strip-head"><span>من شغلنا</span><a href="#works">كل الأعمال ←</a></div>
   </div>
   <div class="strip" tabindex="0" aria-label="شريط أعمال، مرر أفقياً">
     <a href="#works" aria-label="سنا، إعلان ماتشا الخريف"><img src="sana-matcha.jpg" width="524" height="936" alt="إعلان ماتشا الخريف لكافيه سنا" onerror="this.onerror=null;this.src=IMG['sana-matcha']"></a>
     <a href="#works" aria-label="بخورنا، تهنئة عيد الأضحى"><img src="bakhurna-eid.jpg" width="1000" height="1775" alt="تهنئة عيد الأضحى لعلامة بخورنا" onerror="this.onerror=null;this.src=IMG['bakhurna-eid']"></a>
     <a href="#works" aria-label="إعلان برجر"><img loading="lazy" src="ad-burger.jpg" width="558" height="558" alt="إعلان برجر دجاج مقرمش" onerror="this.onerror=null;this.src=IMG['ad-burger']"></a>
+    <a href="#works-photo" aria-label="تصوير، برجر"><img loading="lazy" src="burger2.JPG" width="1171" height="878" alt="برجر لحم بحلقات البصل"></a>
+    <a href="#works-photo" aria-label="تصوير، علبة تاق"><img loading="lazy" src="tag3.JPG" width="1600" height="1098" alt="علبة تاق بالمعجنات الحلوة"></a>
     <a href="#works" aria-label="جرة، عبوات المربى"><img loading="lazy" src="darra-duo.jpg" width="1000" height="646" alt="عبوتا مربى التين والفراولة" onerror="this.onerror=null;this.src=IMG['darra-duo']"></a>
     <a href="#works" aria-label="سنا، تشيز مدريد تراميسو"><img loading="lazy" src="sana-tiramisu.jpg" width="524" height="936" alt="إعلان تشيز مدريد تراميسو لكافيه سنا" onerror="this.onerror=null;this.src=IMG['sana-tiramisu']"></a>
     <a href="#works" aria-label="جمر، شعار وألوان الهوية"><img loading="lazy" src="jamr.jpg" width="1000" height="632" alt="شعار جمر باللونين البرتقالي والوردي على خلفية داكنة" onerror="this.onerror=null;this.src=IMG['jamr']"></a>
@@ -389,6 +415,29 @@ footer .brand img{height:40px}
     <div class="prom"><b>النشر من حسابك</b><span>المحتوى والإعلان يخرجان من حساب محلك، لا من حسابنا.</span></div>
     <div class="prom"><b>ميزانية تحددها أنت</b><span>اكتب المبلغ الذي تقدر عليه، ونبني لك العرض على قدره.</span></div>
     <div class="prom"><b>العربون أولاً</b><span>50% عند الاتفاق، ثم نبدأ العمل ونسلّم.</span></div>
+  </div>
+</div></section>
+
+<section id="products" class="dk alt"><div class="wrap">
+  <h2>منتجاتنا</h2>
+  <p class="sub">اختر ما يناسب محلك، ونبني لك الباقي.</p>
+  <div class="prods">
+    <a class="pc" href="#works-id">
+      <div class="pc-media"><img loading="lazy" src="sana-board.jpg" width="1000" height="1145" alt="لوحة الهوية البصرية لكافيه سنا" onerror="this.onerror=null;this.src=IMG['sana-board']"></div>
+      <div class="pc-body"><span class="pc-num">01</span><h3>هوية بصرية</h3><p>شعار وألوان وخطوط ودليل استخدام، يعرّف محلك من أول نظرة.</p><span class="pc-go">شاهد الأعمال ←</span></div>
+    </a>
+    <a class="pc" href="#works-photo">
+      <div class="pc-media"><img loading="lazy" src="tag3.JPG" width="1600" height="1098" alt="علبة تاق بالمعجنات الحلوة"></div>
+      <div class="pc-body"><span class="pc-num">02</span><h3>تصوير</h3><p>صور منتجات وأطباق وأماكن بإضاءة احترافية، جاهزة للمنيو والنشر.</p><span class="pc-go">شاهد الأعمال ←</span></div>
+    </a>
+    <a class="pc" href="#works-vid" id="pc-vid">
+      <div class="pc-media pc-art vid" id="pc-vid-media" aria-hidden="true"><i class="blob a"></i><i class="blob b"></i><i class="blob r"></i><span class="play"></span></div>
+      <div class="pc-body"><span class="pc-num">03</span><h3>مقاطع</h3><p>مقاطع قصيرة بمونتاج وتصميم كامل للريلز وتيك توك وسناب.</p><span class="pc-go">شاهد الأعمال ←</span></div>
+    </a>
+    <a class="pc" href="#" data-wa-text="السلام عليكم، أبغى عرض سعر لبناء تطبيق أو برنامج حسب الطلب" target="_blank" rel="noopener">
+      <div class="pc-media pc-art app" aria-hidden="true"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"><defs><pattern id="pg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#F5F5F5" stroke-opacity=".08"/></pattern></defs><rect width="320" height="240" fill="#0B0B0B"/><rect width="320" height="240" fill="url(#pg)"/><circle cx="60" cy="40" r="90" fill="#C17B55" opacity=".35"/><circle cx="290" cy="220" r="100" fill="#728A86" opacity=".4"/><g><rect x="54" y="44" width="212" height="148" rx="12" fill="#1a1a1a" stroke="#F5F5F5" stroke-opacity=".28"/><path d="M54 70H266" stroke="#F5F5F5" stroke-opacity=".2"/><circle cx="70" cy="57" r="4" fill="#C17B55"/><circle cx="84" cy="57" r="4" fill="#728A86"/><circle cx="98" cy="57" r="4" fill="#F5F5F5" fill-opacity=".6"/><rect x="66" y="82" width="46" height="100" rx="6" fill="#F5F5F5" fill-opacity=".08"/><rect x="124" y="82" width="62" height="40" rx="6" fill="#C17B55"/><rect x="196" y="82" width="58" height="40" rx="6" fill="#F5F5F5" fill-opacity=".12"/><rect x="124" y="132" width="130" height="8" rx="4" fill="#F5F5F5" fill-opacity=".3"/><rect x="124" y="148" width="100" height="8" rx="4" fill="#F5F5F5" fill-opacity=".18"/><rect x="124" y="164" width="116" height="8" rx="4" fill="#F5F5F5" fill-opacity=".18"/></g></svg></div>
+      <div class="pc-body"><span class="pc-num">04</span><h3>تطبيقات وبرامج</h3><p>أنظمة وتطبيقات ومواقع حسب طلبك، من الفكرة إلى التشغيل.</p><span class="pc-go">اطلب عرض سعر ←</span></div>
+    </a>
   </div>
 </div></section>
 
@@ -513,7 +562,7 @@ footer .brand img{height:40px}
 <main id="v-works" hidden>
 <header class="wk-head dk zone"><div class="wrap">
   <h2>أعمالنا</h2>
-  <p class="sub">هويات بصرية وإعلانات وتصاميم مناسبات وعبوات. اضغط على أي عمل لتراه كبيراً.</p>
+  <p class="sub">هويات بصرية وإعلانات وتصاميم وتصوير منتجات وأطباق. اضغط على أي عمل لتراه كبيراً.</p>
   <fieldset><legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">تصفية الأعمال</legend>
     <div class="chips" id="cats">
       <label class="chip"><input type="radio" name="cat" value="all" checked>الكل</label>
@@ -521,6 +570,7 @@ footer .brand img{height:40px}
       <label class="chip"><input type="radio" name="cat" value="ads">إعلانات</label>
       <label class="chip"><input type="radio" name="cat" value="occ">مناسبات</label>
       <label class="chip"><input type="radio" name="cat" value="pack">عبوات</label>
+      <label class="chip"><input type="radio" name="cat" value="photo">تصوير</label>
       <label class="chip" id="chip-vid" hidden><input type="radio" name="cat" value="vid">فيديو</label>
     </div>
   </fieldset>
@@ -546,9 +596,21 @@ footer .brand img{height:40px}
     <figure class="work" data-cat="ads"><button type="button" data-t="سنا" data-d="بوسترات الحملة"><img loading="lazy" src="sana-posters.jpg" width="1000" height="640" alt="بوسترا حملة سنا بالخطوط الزرقاء والبنية" onerror="this.onerror=null;this.src=IMG['sana-posters']"></button><figcaption><b>سنا</b><span>بوسترات الحملة</span></figcaption></figure>
     <figure class="work" data-cat="ads"><button type="button" data-t="إعلان حلويات" data-d="تصميم إعلان لمحل حلويات"><img loading="lazy" src="sweets.jpg" width="1000" height="956" alt="إعلان حلويات بثلاث بطاقات: تشيز كيك وبراوني وبسبوسة" onerror="this.onerror=null;this.src=IMG['sweets']"></button><figcaption><b>إعلان حلويات</b><span>تصميم إعلان لمحل حلويات</span></figcaption></figure>
     <figure class="work" data-cat="id ads"><button type="button" data-t="Perma Mind" data-d="هوية ومنشور تعريفي"><img loading="lazy" src="permamind.jpg" width="1000" height="1157" alt="منشور Perma Mind بدماغ بنفسجي على خلفية سوداء" onerror="this.onerror=null;this.src=IMG['permamind']"></button><figcaption><b>Perma Mind</b><span>هوية ومنشور تعريفي</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="برجر لحم بحلقات البصل" data-d="تصوير منتج"><img loading="lazy" src="burger2.JPG" width="1171" height="878" alt="برجر لحم مزدوج بالجبن وحلقات البصل المقرمشة على خلفية بيضاء"></button><figcaption><b>برجر لحم بحلقات البصل</b><span>تصوير منتج</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="تاق" data-d="علبة المعجنات الحلوة"><img loading="lazy" src="tag3.JPG" width="1600" height="1098" alt="علبة تاق بثلاثة أنواع من المعجنات الحلوة والمكسرات"></button><figcaption><b>تاق</b><span>علبة المعجنات الحلوة</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="أرز بالدجاج" data-d="تصوير أطباق"><img loading="lazy" src="rice1.JPG" width="1600" height="1186" alt="طبق أرز أصفر بدجاجتين محمّرتين وشرائح الليمون والفلفل"></button><figcaption><b>أرز بالدجاج</b><span>تصوير أطباق</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="أوريا" data-d="علبة حلويات"><img loading="lazy" src="orea.JPG" width="1129" height="1600" alt="علبة أوريا مفتوحة بثماني عشرة قطعة حلوى بالمكسرات"></button><figcaption><b>أوريا</b><span>علبة حلويات</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="برجر لحم مزدوج" data-d="تصوير منتج"><img loading="lazy" src="burger1.JPG" width="1062" height="797" alt="برجر لحم مزدوج بالجبن والخس والطماطم"></button><figcaption><b>برجر لحم مزدوج</b><span>تصوير منتج</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="تاق" data-d="علبة الكنافة والحلويات"><img loading="lazy" src="tag2.JPG" width="1600" height="1076" alt="علبة تاق الطويلة بقطع الكنافة بالفستق وجوز الهند"></button><figcaption><b>تاق</b><span>علبة الكنافة والحلويات</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="دجاج مشوي على الأرز" data-d="تصوير أطباق"><img loading="lazy" src="rice2.JPG" width="1600" height="1091" alt="دجاج مشوي على أرز أبيض بالبصل المحمّر في صينية معدنية"></button><figcaption><b>دجاج مشوي على الأرز</b><span>تصوير أطباق</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="ترابل آر" data-d="بطاطس وصوصات"><img loading="lazy" src="patata.JPG" width="1600" height="1200" alt="علبة بطاطس مقلية مع صوصين من ترابل آر"></button><figcaption><b>ترابل آر</b><span>بطاطس وصوصات</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="تاق" data-d="علب المعجنات بالكراميل"><img loading="lazy" src="tag1.JPG" width="1517" height="1600" alt="علب تاق المكدسة وفوقها معجنات بالكراميل والسمسم"></button><figcaption><b>تاق</b><span>علب المعجنات بالكراميل</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="برجر دجاج مشوي" data-d="تصوير منتج"><img loading="lazy" src="burger3.JPG" width="1235" height="926" alt="برجر دجاج مشوي بالجبن والطماطم والخس"></button><figcaption><b>برجر دجاج مشوي</b><span>تصوير منتج</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="أرز بالسمك" data-d="تصوير أطباق"><img loading="lazy" src="ricewithfish.JPG" width="1600" height="1066" alt="طبق أرز أبيض بشريحة سمك مقلية والبصل المحمّر"></button><figcaption><b>أرز بالسمك</b><span>تصوير أطباق</span></figcaption></figure>
+    <figure class="work" data-cat="photo"><button type="button" data-t="رواحل" data-d="شطة حارة بعبوة مصممة"><img loading="lazy" src="roa7il.JPG" width="1600" height="1066" alt="عبوة شطة حارة من رواحل بملصق ملوّن"></button><figcaption><b>رواحل</b><span>شطة حارة بعبوة مصممة</span></figcaption></figure>
   </div>
 
-  <p class="fine" id="fine">بعض الأعمال مشاريع تصميمية تعكس أسلوبنا. ونضيف أعمال التصوير والمقاطع هنا قريباً.</p>
+  <p class="fine" id="fine">بعض الأعمال مشاريع تصميمية تعكس أسلوبنا. ونضيف المقاطع والتطبيقات هنا قريباً.</p>
 
   <div class="end dk">
     <div><b>عندك محل وتبي عمل مثل هذا؟</b><span>اكتب ميزانيتك ونبني لك العرض.</span></div>
@@ -559,7 +621,7 @@ footer .brand img{height:40px}
 
 <footer><div class="wrap">
   <a class="brand" href="#home" aria-label="رقم"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcwAAAC9CAYAAAA+0k1WAAAoVklEQVR42u2de5RlVX3nf7+9z/uce7ur6bZFgQzJYIiERCMZJqPOdCfRKIKK2BiiyfKRNeKDGCVmlpkYwBkNMTEIomDQaHwQbHxLAhix2mTiJBHjzPgMzCTKSxvoruq6533O3r/5g3NdJSGhqbrnVt26389arAUuV9Wtc88+n/Pd+7d/m/M8/zgzP9paa0WECfSBaK1V27ZHkiR5ETMfEhFmZpm5P2TV507T9Crf959YVVVDRGotP4+ZW8/zwrqu3xLH8SdFRDOzmekvW0Qxs82y7FLf9/dUVVWLiMYwmDzMLCLCWmtq2/b8wWDw1fH1P9p7WUSGWZZ9yHGcnW3bWiKa1HNQgiCwaZq+Zfv27TeJiMPMLb61Xsacw8ztaDT6uTAMf6csSz2p75GZRSmlROR7jog8OQzDRxljiBm+7OnLJK01pWma53nub6E/7accx/l3479vLTRNQ47jUF3Xjx3fn1vl4lhrf0Jrfbrrumu+PuDhxxYzk1KKRqPRtjXeQy4zP9n3/R2O40zsOTgeF1EUXTsajc5h5kVIsz9ZHj58+KlBEFyntd4ZBMHEv8c8z+91RKSoqsq2bStb6WG12b5Tx3GYmXMRkS30d1VEZOu6NkS0ViM0vu+7RNRuwfQziesDHmZsERErpUhE7NqfiVLUdW2bppnoc1BEJAzDBd/3P7W8vHwOM/8FpDl5WS4vLz8tjuPrmXlbmqaGJ5v+xHEcFpHCISLFzIqIhBEx+/pSx9dWbbE/bfw3SXcPrWn6svsZW/HeW/f1AUc3ttb76GLmXp6DzExFUVjP8wZRFH1meXn5Jcz8p5Dm5GS5srLy/CAIPiwiXlmWViml+3p+YxADAECPKKVUXdfWWutHUfTB0Wh0HjO3IuLg6qxblueEYfhha61bVZVVql+nQZgAADAFabZta40xKgiCDywvL5/HzO2tt97q4uqsTZZLS0vnhGF4rTHGbdtW+pYlhAkAADS1NW3Vti0ZY3Qcxx8YjUa/eNpppzWQ5pqS5fMGg8G1xhivbdupLXlgSgAAAKaXNLlpGhERHYbhB0ejkQwGg49gTfMRbR3ZF4bhh9q29ZqmmUqyRMIEAIANkmbbttQ0jQ6C4ENZlr0Ka5pHnSxfEQTBdU3TuJ0sp1osiC8IAAA2RpoiIjqKoiuzLHOY+XIkzX9ZllmWvTIMw3eWZSnGGJq2LJEwAQBgA6VpjKGiKEwURW8fjUavQdJ8WFnajZIlEiYAAGywNK21qixLkyTJ20ejkTDzFZ00zSy2z5xUC04i0t007Pdlaa3ljZIlhAkAALTh1bNsjFFFUdgkSS4fjUbUSVMTkaH5lKXqkuUrVstyo5vrYEoWAAA2gTSttVwUhY3j+PI0Td/IzEZE9DwdiiEifODAAc3MJk3Ti8IwfNdmkSWECQAAm0yaZVmaOI7fNBqN3tKd3KPmQZrjZLl37942y7I3xXF8cVmWZrPIEsIEAIDNJ02V53mbJMkbsix78zxIc9U0rMmy7JIoit6Y57mx1qrN1OMca5hgPdjxP+sYzOOfIbicADwgTRHRRVG0URT9VpZlxMz/tZuetVutEGi1LEej0SVRFP1OnuemO9d0U70kQJhgPTd6SETK8zy1jvMwx+eDoj0YAD+YNJ2HkKbqzgCVLSRL7pLlxZtZlhAmoHWWxH+jbdttdV3X6+jl2LZtGxLR91adbwgApMlM1lqd57nppOkx8+u3ijRXydLmef6HYRi+djPLEsIEaxnE3x+kURS97Otf/7o+5ZRT1jVwb7/9dnXSSSfV3c83uMoA/OD0bJ7nbRRFv5Hn+QIz/+qsS/NBsrw6DMOX53neiojezOcyO30f7jqrNymG6lFdJ0NzuE9ssxycjLE1P0mTiJxOmi/L85zG0rzooov4kksusbMqy7Isr/J9fyxLZ7PfHr0KU2s9k4PDWotRepRjeVLP7XntaELr6BAzi+4REZpR12+K5/VDSJMvvvhixcx2Rr5/1Y33sSzPz/O8JSJnFu5np883YGNM88CMwsyVQ7t4Ez66rxmXacNe6pquuphnKClZEfGUUgrSXPszO8uyNo7j70uze9xueml2HhBmljzPr/J9//wsy1pmnpmlQaeHi2I9z1NN09zPzM+31h7p9nvO0gi5NgiCHyuKwk7rYFIAjuYltOs9akTkl4nom93DZhbShbLWtkR0aRAEz8zz3DCzxre6phePH5BmGIbnd03bN600x59tcXHRyfP83WEYvjTLMjNLsuwtYTIziUh96NChL51wwgnFrN2QaZqmSE5gU0+BuO7/DoLgW7P2uUej0f3d2ELEXKc0x9OzZVnuFpHnM3O1GaU5/ky33nqre+qpp17ned7z8jxvZ02Wfa9h8vbt22MRqbppo5kZIHmeI1Ue3UDQ4+/2wIEDa3rD2LNnj3Q/w2Adkx7JXpyoWw9Ss5IwichmWYbK/MlPz55ZluVHb7vttk0nzdWyPOWUUz7ied7ZaZq2SqmZvA+cntdZbLduwbP0MMyyDEPx6KtkwcYwHls0CwUf48+ZpileivqZnj3z+OOP/6iInMPM9WaQ5mpZPv7xj/9IEARnZ1k2s7LEPkywpoX78ctPmqZvi+P4x7uej3qN1Z5tFEVOlmWXJUlyU7cPCyIGYA3SLMvyY5shaT5YlmEYnj1rBT4QJpj0oPhZInpCFEXrSh7doP8zIrpplqo+AdiM0jzuuOM+dvDgwV9k5nQjpDn+nQcPHkyGw+EHxsly1mUJYQJa517AI0RksiwzRLTWiscmjmOXiCpcUQDWJ800TU2SJM9SSt20vLz8bGY+PM1Zm/HvOnz48LY4jj/ted5/TNPUzPI0LIQJJln0o7vBqte6Dan7GUiWYKuOk6ltT1NK6S5pPpmI/nx5efmZzLw0jaTZ/Q5z+PDhbWEY/pnneU+e9ppl39ca1aAAANCfwCiKImWn2D5sPD3r+/7pvu/feMcdd+zoCsRU39OwS0tL28Mw/LMgCJ487WlYEbFhGCqlFA6QBgCAWUqVQRCQMeabZVl+IkkSRUTttKUZBMHpu3bt+vPl5eWxNHVP07B2aWlpexAENwRB8OQ0TactSxPHsSqK4vPW2u96ntdLv2UIEwAAekqXzFzfdddd5xVF8b4oihwRMRshTd/3//zuu+/eycxmktIcT8OurKzs8jzvhnGynPI0rInjWBdF8Udt2+4Tkbav5hgQJgAA9Ndo3jvppJNsFEUvLYrinXEc62knzTRNTZc0bzl8+PAPTUqa42R56NCh44MguCWKoienaWqmnCzbTpbvjqLo5dZaw8xuX72KIUwAAOgPe/vttysRUVEUvbooiiujKHKmKc1xIZDruj+RJMln8zxftzTH1bB5nh+fJMnNruue2iXLafYHbuM4doqiuDqKovNFhB3HcbtCQggTAABmjZNOOsl2vfN1FEUXrJbmtE5t6ZJm67ru4xzH+ezS0tK/Was0V20dOYGZP+t53o9NM1l216yNomgsy1d0n0n6Lq6CMAEAoH9hyfjAmdXS7KQlU0qaTpqmxnXdx0VRdPNYmouLi84jkJUzlmUYhjcHQXBy1xt2KslSHmg11kZR5FRVNZbl1E7Dwj5MAACYDrKqUOaCLMvqKIpeVxSFsdZO5URwpZTumhs8zlr72aWlpacvLCx8+2iaG3T/n/bw4cM/FATBTUEQnDzNAp/ueDsbhqFTFMVlURS9bpqyRMIEAIANSppxHF9YFMVvh2Gouy0f00qauisEOilJks8uLS098eGmZ8fJcjQanToYDG4Jw/DkaZ5n2SVLG4ahzvP8ktWynObBHhAmAABsjDR1FEVvzrLst6Mo0kqpqUvTcZyT4ji+cZU0/5kAFxcXHWZuR6PRqZ7n3ew4zo90a5bTnIa1URTpPM8vieP44k7uMu1TsCBMAADYGGlaEdFJkrw5y7I3hmG4IdLUWu+OoujGNE2fyMztamkuLi46e/fubUej0amu697sOM6xXW/YjZDlm1bJ0m7EkZFYwwQAgA2SpojYxcVFJ0mS/56mKcVx/N/yPB+fczqVNc2iKEwYhrtF5KY0TZ/BzF8ZFwJ1svwJ13Vvcl332KIopirLbs1yLMuLNlKWECZYL3b8j4jwOn8GDhYG8ypNM5Zmnuc2iqI3l2Vp27YlpRRP4TPoPM9NGIaPEpGblpaWnrmwsPD3RESHDx/+AVlOcxpWKSVBEOgsy347SZI3b7QsIUyw3ps6JCLleZ7Sem3jqGkaH/cigDTFdFWob0nT9L4wDP+IiKYmzXHSjKLoUcx80/Ly8pme52ml1Cccx9md5/m0k6UEQaCKonhlkiRXbQZZ4iEF1jvQ/5+1dqFpmrau67UOptZ1Xddae3h16T0A8zg921WjXpOmqQ3D8D3TlmaXcHcZYz5nrRXf94d5nttpydJaK47jiO/7Kk3TVw2Hw6u6NVWz0bKEMMFaixWIiCiO4xffc8892hgjxx9//Jp+3p133kmu66pHP/rRVffzDa4ymOOx1XbSfO/KygrHcXzNlKWp8jwX13UHRER5nkuv52U9SJZa69WyfFd3LVrCAdJgCwzwClcBgImPq7E035OmKYVhOG1pctu2Mv73aSfLoig2pSwhTEDrXGvgPpIrAJDmQ0qTjDGWmdUUfj9P62/tZEmO41Capq8cT8NuNllCmACSA2AGpLm0tLQUx/GHlVJ+0zRTkea0DtruigbroiheNBwOr9+ssiQ0LgAAgM0vzYWFhY8VRbFPa126rqv6PMJqmrJ0HEcppeo8z88bDAabWpYQJgAAzIg0t23b9pmqqs5VSlWO48y0NDtZsta6TtP0l4bD4cc3uyyJep6SVUrpbv8MT6vd0yTI85w36XohXnCm+6DazBW7qhtbapJryT1/Xs6yjHFnrWt69jNZlp3ruu5+x3G8pmnstKpYaXJrltZ1XdZaN0VR/NLCwsLHZkGWfQtTbrvttuXTTjtt5rYJpGnaTnHN+5GsF2LLBSB6oPhj1Al9Vu4JQ0Q0Go1qfHvrluanV1ZWXhCG4UeUUn5VVTMjTWut9X1fMXOVpumLZkmWfQmTjTFERNtPPvnky7Msy5lZ9XwQ9qRvzB+q65qIiDdDsmRmSdP0WCK6kIhUt8kZb+o9vZg4jsN1Xad5nr919+7d6WZMa1rr3xmNRt9lZndGmj2wiDTMfHrbtlgOWr80P3Xo0KHnDIfDa8Mw3FEUxaaXprXWBkGgiGi5LMt9CwsLn5slWfYiTGZmYwxpreMgCF4xizdlVVXUNM1US6v/tUvaPRAfHcfxhXhkTIemaeooiq4konT80rIJHpY8bsodRdGLZvG6tm1LVVXRVqny3GBp3nzo0KGzhsPhZ4Ig2FGW5aaV5mpZFkXx7OFw+FezJstep2SttZRlWTuj96TmTTYnKyJtlmUVM+tuPRgJs6dL7bouE9H9m3ndPcsyM6NtBDfd2JpxaX7x0KFDZw0Gg00rzfE0LBEtj0aj5+zYsWMmZdl70c+0TuOelzFCRM5YmHjo9Hr+Hm/2e3dap0aA2ZDmkSNHzgrDcCzNqTVKPwpZGt/3tYgcKcvyOTt27PjLWZUlEdYRAABgK2w5+WJZls8WkaUoirSImE3w8mmiKNJEtJxl2XOGw+FMyxLCBACALSLN4XD410VRnGGM+U4URdpaazYyWUZRpI0xd+Z5/vQdO3Z8YdZlCWECAMDWSpp/c+TIkWe0bfvtJEk2RJpjWbZte2dVVc/cvn37l7aCLCFMAADYYtLctWvXt8qyfGbTNN+O43iq0lydLEej0RmDweDrW0WWECYAAGzN6dlvlWV5Rtu2U5PmqmR5V1VVZxxzzDFfW1xc3DKyhDABAGALSnNxcdEZDoffLMvyjKZpvpMkiRaRtk9ZJkmim6a5O8uyMwaDwdcWFxedvXv3tlvp2mLbBwAAbDH27t37fWnef//9ZwwGg4/HcfyjaZpOfMvJWJZ1XX8zy7J9xxxzzNdFRG+lZImECQAAW1yaIqJ37tz5jaZp9lRV9ZVJJ00RaZMk0VVVfW00Gj19lSy3ZN9rCBMAAGjrnrgjIjpJku+trKw8q6qqr8Rx7ExCmiLSxnHsNE3z1SzLzti5c+ddW1mWECYAAMyJNB/1qEd9d1LStNaaOI6dLlk+65hjjrlzq8sSwgQAgDmT5mg0OrMsy/+1VmmO1yzLsvx6nudzI0sIEwAA5kia+/fv17t27bonTdNnVVX15UcqzVWyvLUoijN27Nhxx7zIEsIEAIA54txzz/2+NIui+Pmqqj53tNIcF/gURXGgLMunzZssIUwAAJhDaYqIWlhYWD5y5MjZRyPNcYFPVVUHyrJ87sLCwvK8yRLCBAAAmsvpWSsiavfu3eloNHpeURS3xHHsEFHzEP/3Jo5jpyzLLxRFcfaOHTuOiIiaN1lCmAAAMOfS3LVr1yjLsrOLorgliiJ3ddIUkTaKIjfP879clSwVM9t5vGYQJgAAQJqjMAzPzvP8lvH07HgaNs/zA3VdP2feZUnUc2s8EbE9f9lqCoeg2sn8GGEi2pQ3mogIEcmMDvjN/NJnicgQke2+/1m5pkJEekbuOxERfuBHzeY9vFmkycyjO+644yyl1B/HcfyLRERlWV5/7733/sqJJ55YzrssexUmM1MYhoqZ+xpslOe5cF+/oBuJYRgqpdS6PyszU9u2SZ+fd803geOw7/s8izdwWZZkrd2sD6KQiHQQBFprPVPXNc/z3mXp+z47jsOTGFtERG3bagLrlWaxf//+F5155pkBETnf+MY3Xnjaaac1kGVPwhQRcV2X27Zdqqrq9SKSEhFPeBq5ZeYnBUHwm0VRiFKKJ/03OI7DbdvmRVG8Vik1Msaw1nqtb7BCRMpxnPLee+9dWvUWv9HJ0gZBoKqq+vuiKN7aXdtZektna+2lnued0DSN3SxLDOMHizHmLXVdf9gY00x4DPT20R/42OY4Zn6rUkp3ya2XFFtV1RvLsvxHrfWkZl++tSrZg7VJk7v9ms9//OMfryHL/hOmKKVYRLIgCN7fVyWViHw8z/NzwjD84bIs7SSn5piZjTEmDMMoz/NRFEXXbdHvX7TWJCLfieP4I7P4B2RZ9nqt9Ql1XdNmC+/D4fCviOivZvG6pml6RhiGP5tlmWVmPeGxa+I41mmauoPB4E97mlIGa7x2Y2kSken+HbKcwhqmGo1GOxYXF5cGgwGPRqOJ3MR79uyR22+/3WHmKsuyy7TWV/bxRtm9WTMzXyQinyGiiojowIEDa/3cRESyGUuxmdlbXFx0du3ape67775NPzjG99OuXbvUZj6iTkQUEam13jMbwZ49exQRtUeOHLm0aZqf62kJQdV1TVrrX8/z/H1hGN7dpVtZz7Xas2ePgSwnJ028fEy56Mdaa7ojZniSF15ExkUUH0zT9Ld83z+2rutJp0xdFIWJoujkNE3PHgwGH9qKB6KOL2n3Pc3E1Mv4fhIRlee5bOYprlmcHhQR3r59+y2j0ehv4zg+Pc9zM8mUycxc17VJkmRbmqa/ysxv3MJja2aliauwRbaVdF+mYuYVZn6X67osPS22dL/r1SKi9uzZY3DLgDl5Lojrupd2BVUTT5lKKW6aRhzHecmRI0eO2bNnj5mlSmIAYc7gi7CwMebqLMvu9zxPTXobCzPrLMskiqLTR6PRs7tUg0o8MA8nW7Dv+5+uqurLYRgqemB7zKSnZW0QBI91Xfc/j1+CcfUBhNnfdJfatm3bIRF5v+d5faVMUUoRM1+4quIVgC3/bOiqJq9c77aqf20Yt20rxpjzDx48mNCM7VcFEOasYYmIlVKXF0Wx5LqumrQ0mVnneW593/8Po9HoZ7tki5QJtjpWRPi+++67Lsuyb/m+38cMjqqqyiZJckIYhr+ClAkgzClUc8VxfJe19rpu873toXhJXNdVSqnXM7NcfPHFSJmA5qDoQ3UdXq7q9kpKT3tpRSl1gYj4SJkAwqT+q/ocx3l7WZaZ1rqPlKnKsrRa65/LsuxJl1xyid2/fz9SJpiLlFlV1fuzLPtOT3UCqigK6arRz0HKBBBm/2uZHATBbW3bfjQIAqYJFygwM7dtK77vuyLyBiKiffv2IWWCLZ8yDxw4oHfu3LlCRO/usRp9/GN/U0Q8pEwAYfY8tkWElVLvKMuyZWbdR8osikK01mdVVXXKuPcibiGwlRlv9xCR9+Z5fq/neWrSyx7dnmcbx/FPrqysPAMpE0CYPZfBExHHcfxlY8wnoijiHgY1W2ttEARe27avxa0D5mktczAY3EtEf+R5Hltre0mZRERa698QEQfV6ADC7L9xNCmlrmiapq9jn1RZlqKUOq8oih/pppLwJgy2OuP+otcURTHqqxq9KAobBMFT0zR9ajeDgzoBAGH2uNlaRVH0P5qmuSmKIhaRPtYybRAEkbX2Fd3bN9ZawJY/xYKIVBRFdxDRe33f5z7OuhUR6Y5Bez32PAMIc0op01r7h8YY6qNxdLd3TJRSL8vz/PiuQAEpE2z5lNnteX5XWZal4zgTPwqOmVWe5+J53jNWVlaegpQJIMwptPRKkmSxKIr/GQRBLymzaRobBMF2a+1LkDLBvKTM/fv3qyAIbm/b9rpubNkeives53mslLoAVx1AmNNp6dUqpS7tRNZb42il1CtEZBfK4ME8sG/fvvG/vq0sy0Y90DNv0tOmKs9zcV33OWmaPgEpE0CYUzg1PIqiG4ui+FoQBKqHN2FVVZUNw/DRWZa9GGXwYI6asqvBYPC1tm1vCMOwlz3P1lrreZ7PzK/GOiaAMKn3tRbFzI2I/J5SivrYaz1uZsDM599///1DpEwwL97sZlkurevaEJHuYy2z2/P8grIsT0KdAIAwqf+WXkmSfDTP8/8bhiH31Tg6iqIfDsPwl5EywTylzDiO/65pms931eh97Hk2vu8nbdv+OuoEAIQ5nQOmS2a+vM/G0cYYIaLzRSRAygTzlDK11m9tmkb6qEYnIt1Vo5+XZdljkTIBhDmFlBlF0QfSNL2r58bRP14UxblImWCeUmYQBJ+vquqvwzBUfVWjh2G4YK19NVImgDCnkzJXmPnqvhpHMzNZa0VEfq2r5kPKBHPiTbZKqctWp85JV6PXdS1KqZcsLy8vYGwBCHMKKdNa++6qqu7pqXG0KopCgiB4Up7nZyJlApqjo7+iKPp0nue39lExS0SqrmsbRdFux3FejrEFIMz+U6YeDof3G2M+0GfjaGYmEXl99wZscWuBeWjKzswtEV2plGJrbV97nklEXnXfffcNkDIBhNnzm3A3ffSusiyX+moc3bX0+pmyLP8TMws2W4N5SZmHDx/en2XZN/qoRu9SpkmS5Lgoil6IlAkgzP4bGagoiu40xlzbV+NoIrKu66q2bd/QvQFjwzWYi5R5wgknFMz8jj6r0du2FWvthSISImUCCJP6P57IcZx3FEXRV+No3bX0elrTNE/qem8iZYJ5Wcu8Ls/z7/i+r3ra8yxJkvzboijORsoEEOYUjicKguAfjDEf7qlxNImI9X2fq6r6L0RE+/btQ8oE87KWuWytfYfjOL1Uo3enEElXJ+AiZQIIcwops23bd9Z13Sil+joEVxzHObuqqlPHR/zhNgPzkDKJ6INlWd7bZzV6GIZPqKrqDKRMAGH2nzJ5YWHhK03TfLIrg7c9vAWbIAh027a/1g1qpEwwFylzMBjca629us9qdBGRtm0v7Lr+oBodQJhTaBx9WdM0tq+WXmVZilLqhUeOHPnRbpDjTRjQPMzgMPN78jwf9VWNXhSF+L7/1CzLnoZqdABhTqGlVxiGf1NV1eeiKOqlpVfbtjYIgtB13ZejpReYlxmc66+/XkVRdKeI/HFf1ejMbB3HIRF5zarTiQCAMHts6SVEdGld172kzHFVn4i8NM/z4wmNowHNxQHT4zqBK/I8z/pImUTkFEVhXdf9hTzPn4I6AQBhTiFlJknyl3Vd/01fjaPbtjVRFG0TEaRMMFd1Atu3b/9HIrq+r5RpjBHf95W19jWoEwAQ5nRSplFKvdUYQz3JTNV1Lcz80nvuuWcXUiaYJxzH+YOyLCutteqhXZ4uy9I6jnNWVVVPQJ0AgDBpKputb6yq6v/0lDJVXdc2DMNjh8PhS5EywbykTBFRvu9/vW3bG8MwZGut6SFlWt/3/bquX9eNLQAgzJ43W9dKqT9QSlEfBbPd1KwQ0csPHjyYYLM1mJchJiKslPrduq6brmUe9VSNfk5RFD+ClAkgzP7XMvngwYPX53n+jSAI+mrpZeM4PjFJkhdjszWYl7FFRBzH8d/Vdf0XPdYJ2CiKImPMhcws119/PV5GAYTZ599/4oknlkR0lVKql8bRzEzGGLHWXnDbbbf5SJlgnlKm4ziX1XVNXTW69LDsIVrr87Ise8y+ffswtgCEST2vZaZp+v48z/+pj8bR9MDUkY2i6HHHHXfcuUiZYI5SJoVh+Lm6rr/QpcxJz+Bw0zQ2CILtRHQBxhaAMKewlrl79+5URK7pq3F01wGFjDFo6QXm7vmilLpidaetSf+OpmmEmV+2srKCanQAYdIUWnpZa6/Jsuyg53kTfxNWSqmiKEwYhj+Z5/mZaOkF5qlOIIqiT+V5/qWuf/PE1zK7avRdSqmXoRodQJhTOPprOBzez8zXeJ7XV8okrTVZa9/QyRKl8GDLc+DAAd3teb5MKcU9rTFy0zQiIhcsLy/vQJ0AgDCp/7VMZr6mKIrlnhpHqzzPre/7/z5N073dfjWkTLCl2bNnjxERDsPwk1mWfTMIgj5Spqrr2iZJ8hjXdV+AtUwAYU5hLTOKojuI6H09tfRiERHXdYmIfqN7A0bKBFt+bHUps9Bav11rzT2dL83GGCGi14pIjJQJIEzqfy2zaZqry7IsHMfpo3G0yrJMHMd5ep7np6NxNJinlBkEwUeyLLuzzwOmoyg6KU3T5yJlAghzCo2jt23bdpu19togCHhcGj/JAgUiskEQsIi8Do2jwZx11jrCzJe5rttLnYBSSqy1opS6UEQ8pEwAYfYfM9lxnMuLomiZWfeRMrvG0c9N0/Sn0NIL0BzVCdR1/b6iKO71PE/3sL1qvOf5iVVVPRspE0CYU0iZvu9/1Vr7ya4MfuKbrbvG0a6IvBqNo8E8pcyFhYVlEbnadV2y1vZSjS4i1Lbta1CNDiDMKYxtIiLP836vLEthZtVX42jXdc9dWVk5GSkT0BzVCYjI1XmeH+mpGl0XRWGDIHhKlmVPRzU6gDCncMC053m3Wmv/Iooi7qtxtO/7sVLqFdhsDeZpz3OSJN8VkT/p64BpEZFuz/Nrxv8Trj6AMHtOmUqp322aZlysQz2cZCJa61/O8/x4QksvMCcpk4hIa31ZWZajHvc8i+d5T8/z/ClImQDCnEJLryAIvlBV1V/3dTxR1zh6wRhzAVImmKcDpsMw/Hbbth/ra88zERnf99kY83qkTABhTuHaMLMopX7fWttL4+hOmq3jOC8cjUa7x9PBuPRgDmZwmIjeVlVVobWeeMoUEV0UhfE87+ezLHsSUiaAMKfTOPqGoii+POnG0ePEqrV2giB4jFLqeT2e6ADApqsTGAwGX2ua5oYwDCe657lLrNZxHO15XsTMLyYiOnDgAMYWgDB7TpmGma9QSrG1lidQj2CstRLHsY7jWLVt+8U0TV+Y5/mHVp8jCMA84Pv+2+q6NkS07i0g1lorIiaKIhXHsTbGfCvP81e1bfsmIqK9e/dibIF14eASPPxmayK6Ls/z3wzD8PFVVY0H9yOyZLefU8dxrK211DTNzdbaq4Ig+BQuM5jXlMnMfzsajW5MkuTMLMsMM+s1vIRaIuIkSRQRUVmWXyaidy4vL+8/9thjswcXHAGAhNlv4+iaiN71SBtHi4hYa41SiuM41o7j2KZpPlPX9S94nveMsSyxtgLmuRqdiK5o2/YRVaPLAxgRoTiOdRRFqq7rLxRFcV4QBKeHYfi+Y489NhMRjfZ4AMKk6TaOLoriQ1mW/ZPv+w/bOHosSq01J0milVJV0zT7lVJP9Tzv2WEYfrbbwK0xDQvmPWUmSXJLVVWfP5pq9LEomZnjONae53HTNDfXdX2W7/t7oii6jpnN4uKi0x3ZZ9BNC0CYU27ptXPnzhWl1Dsdx/kXG0ePRek4DidJorXWK23b/knbtj/jed4LPM/74liUzCwQJQDEzGyNMZd3/3G0szVN0zSfatt2Tzdbc8Pql9C9e/e2ECWAMGnj1jLDMPxAWZbfc133B1KmiFgRMa7rcpIkmpkP13V9pbX2p13XfXGSJF8REQVRAvDQY2s4HN6Y5/mXgiD4gZT54NkarXXZNM21zPwznuc9N4qiL1x00UUYWwDC3IRrmfcZY672PI8fKMh7QJS+76s4jjUzH6zr+i3W2tN8378gCILbOlEqZrYYzAD8i0d/NUqpP1BKcZcUHzxbM6rr+t11Xf+053kv9Dzvy+OX0EsuuQRjCxCqZGlTrWXabvroPWVZ/rrrugOttXIch6qqurNpmqtE5INxHN+1qpBHuv6ZNKGWYqabDZYJFTKYVfvWZhXTJRI7oc3v42uLB/CUU+Y999xzg7X2W2EYntS2rfJ9XzdNc6iu6/eJyDVBENxGRLR//369b9++SY4t6gqIzATH1vh+xH0EYc5tSy/NzHenafrHcRy/LsuyfzDGXFXX9bXD4fC+B4ly0q30nDiOvQn/WeOio2SGv5ptWmsdx/FEK42bplnoo4cweOiUKSL6sY99bJ6m6e9rrd9rjLm7aZp3t237gSiKvtPn2OpehLd7nqc9z5vo2CKibfiGIUya5+OJyrJ8hzHmH4qi+NNdu3aNVg3mPqaGhIgojuODRVG8g4hU16qPJnBCvVVK+UT0lVnap7aqmEOY+T1VVZ1grW2stWoC10SISDPzkTiOc9zyU9/z/AljjFfX9ScGg8HBnkVJRETf+973yuFweEVRFAtEZCbQoISUUlZr7RLRXT0clA026tmTpukdruse3zSNTOKNWkSs7/uqqqp72rY9dfv27Ye78u4tWbG2SpSoyANg8mNrolOvYMveK8zMsry8vMNxnK/6vv+YqqrsJM4zFhFxXZebprkTCXONX05XMDW1YgMR4QMHDuge1mbp+uuvl3PPPdfM8EOVDxw4MNFr0meiAQ8/ti6++OKpXn/cR4AwJdvrlKDZgN/Z4ur/883vuAoYW7iPAGFbCQAAAABhAgAAABAmAAAAAGECAAAAECYAAAAAIEwAAAAAwgQAAAAgTAAAAADCBAAAACBMAAAAAMIEAAAAIEwAAAAAQJgAAAAAhAkAAABAmAAAAACECQAAANAcHSCttXZExCEiFhHB5QYAgLnFdAeEQ5gPgR0MBvcREUQJAAAACfMhYGstEVGSZdkrRSQjIoY4AQBgPgmCgLTWn2Xme0SEZzVpTlyYzMxt25LWensQBFfiVgEAAFBV1ZlEdA89UDtjIMxVWGspy7J21uesAQAArAtxXZdFpCZMyf6radPBvQIAAHNsy24OtluaI2wrAQAAAAj7MAEAAAAIE5cAAAAAgDABAAAACBMAAACAMAEAAAAIEwAAAIAwAQAAAAgTAAAAgDABAAAAAGECAAAAECYAAAAAYQIAAAAQJgAAAABhAgAAABAmAAAAAGECAAAAYIzDzEZEDHUHY+OSAAAAmCBjt8iUft/YaVZEZFKfn5mNQ0RD3/e17/v4WgEAAPSCtdbp+3fwAwxd19Wu6+pJ/uw8z4eOiFxXVdUxbdsKESFhAgAAmGjCdBxHMfPd4//u6xelaVps27btw1VV7Wzb1tBklh3FcRwWkUP/H/5AaBecWoxVAAAAAElFTkSuQmCC" width="460" height="189" alt="رقم"></a>
-  <nav class="flinks" aria-label="روابط سريعة"><a href="#home">الرئيسية</a><a href="#works">أعمالنا</a><a href="#videos" id="flink-vid" hidden>مقاطعنا</a><a href="#packages">الباقات</a><a href="#request">حدد ميزانيتك</a></nav>
+  <nav class="flinks" aria-label="روابط سريعة"><a href="#home">الرئيسية</a><a href="#works">أعمالنا</a><a href="#videos" id="flink-vid" hidden>مقاطعنا</a><a href="#products">منتجاتنا</a><a href="#packages">الباقات</a><a href="#request">حدد ميزانيتك</a></nav>
   <div class="copy">رقم للتسويق · القصيم © 2026</div>
 </div></footer>
 
@@ -577,6 +639,7 @@ function waUrl(t){ return "https://wa.me/" + WA_NUMBER + (t ? "?text=" + encodeU
 
 /* ---------- روابط واتساب العامة ---------- */
 document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = waUrl("السلام عليكم"); });
+document.querySelectorAll("[data-wa-text]").forEach(function(a){ a.href = waUrl(a.getAttribute("data-wa-text")); });
 
 /* ---------- نموذج الميزانية ---------- */
 var f = document.getElementById("f");
@@ -644,6 +707,8 @@ function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.clas
     btn.appendChild(img); btn.appendChild(el("span", "play")); btn.appendChild(el("span", "vtag", "فيديو"));
     fig.appendChild(btn); fig.appendChild(caption(v)); grid.insertBefore(fig, grid.firstChild);
   });
+  var pm = document.getElementById("pc-vid-media");
+  if (pm) { var pi = el("img"); pi.src = VIDEOS[0].poster; pi.alt = ""; pi.loading = "lazy"; pm.appendChild(pi); pm.insertBefore(pi, pm.firstChild); pm.querySelectorAll(".blob").forEach(function(b){ b.hidden = true; }); }
   document.getElementById("videos").hidden = false;
   document.getElementById("flink-vid").hidden = false;
   document.getElementById("chip-vid").hidden = false;
@@ -652,10 +717,20 @@ function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.clas
 
 /* ---------- صفحة أعمالنا: التصفية ---------- */
 var works = Array.prototype.slice.call(document.querySelectorAll("#grid .work"));
-document.getElementById("cats").addEventListener("change", function(e){
-  var v = e.target.value;
+function has(v){ return works.some(function(w){ return (" " + w.getAttribute("data-cat") + " ").indexOf(" " + v + " ") > -1; }); }
+function applyFilter(v){
   works.forEach(function(w){ w.hidden = !(v === "all" || (" " + w.getAttribute("data-cat") + " ").indexOf(" " + v + " ") > -1); });
+}
+/* أزرار التصنيف تظهر فقط إن كان فيها أعمال */
+Array.prototype.forEach.call(document.querySelectorAll("#cats input"), function(r){
+  if (r.value !== "all") r.closest("label").hidden = !has(r.value);
 });
+function setFilter(v){
+  var r = document.querySelector('#cats input[value="' + v + '"]');
+  if (!r || r.closest("label").hidden) { v = "all"; r = document.querySelector('#cats input[value="all"]'); }
+  r.checked = true; applyFilter(v);
+}
+document.getElementById("cats").addEventListener("change", function(e){ applyFilter(e.target.value); });
 
 /* ---------- عرض العمل كبيراً مع التنقل ---------- */
 var lb = document.getElementById("lb"), lbi = document.getElementById("lbi"), lbv = document.getElementById("lbv"), lbc = document.getElementById("lbc");
@@ -705,9 +780,9 @@ var vHome = document.getElementById("v-home"), vWorks = document.getElementById(
 var nHome = document.getElementById("nav-home"), nWorks = document.getElementById("nav-works");
 function route(){
   var h = decodeURIComponent((location.hash || "").slice(1));
-  var onWorks = h === "works";
+  var wm = /^works(?:-([a-z]+))?$/.exec(h), onWorks = !!wm;
   vHome.hidden = onWorks; vWorks.hidden = !onWorks;
-  if (onWorks) { nWorks.setAttribute("aria-current","page"); nHome.removeAttribute("aria-current"); window.scrollTo(0,0); }
+  if (onWorks) { setFilter(wm[1] || "all"); nWorks.setAttribute("aria-current","page"); nHome.removeAttribute("aria-current"); window.scrollTo(0,0); }
   else {
     nHome.setAttribute("aria-current","page"); nWorks.removeAttribute("aria-current");
     var el = h && h !== "home" ? document.getElementById(h) : null;
