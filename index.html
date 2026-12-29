@@ -413,6 +413,67 @@ footer .brand img{height:40px}
 <link rel="prefetch" href="works.html">
 <link rel="prefetch" href="about.html">
 <style>@media (max-width:700px){input,select,textarea,.buy select{font-size:16px}}.lb img,.lb video{max-height:76dvh}</style>
+<style id="compact-mobile">
+.swipe-hint{display:none}
+.more{display:contents}
+@media (max-width:700px){
+section{padding-block:40px}
+.sub{margin-bottom:20px}
+.split{gap:28px}
+.hero{padding-block:22px 14px}
+.hero p{font-size:16px;line-height:1.8;margin:14px 0 18px}
+.hero .tags{display:none}
+.prods{gap:12px}
+.pc:not(.wide){flex-direction:row}
+.pc:not(.wide) .pc-media{aspect-ratio:auto;flex:none;width:112px}
+.pc:not(.wide) .pc-media>img,.pc:not(.wide) .pc-media>svg{position:absolute;inset:0}
+.pc .pc-art .play{width:44px;height:44px}
+.pc .pc-body{padding:12px 14px;gap:2px}
+.pc .pc-num{display:none}
+.pc h3,.pc.wide h3{font-size:19px}
+.pc p,.pc.wide p{font-size:13.5px;line-height:1.6}
+.pc .pc-go{margin-top:6px;font-size:14px}
+.wide-media{padding:12px}
+.pc.wide .pc-body{padding:12px 14px 16px}
+.svc{grid-template-columns:1fr 1fr;gap:10px}
+.svc-i{padding:14px 12px;border-radius:16px}
+.svc-i svg{width:36px;height:36px;padding:8px;margin-bottom:8px}
+.svc-i h3{font-size:16px;margin:0;line-height:1.5}
+.svc-i p{display:none}
+.stage{padding:14px;border-radius:20px}
+.exs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+.ex{flex:0 0 86%;scroll-snap-align:start}
+.apps-cta{margin-top:18px;gap:8px}
+#request .steps{display:none}
+.more{display:block}
+.more>summary{cursor:pointer;font-weight:600;padding:10px 0}
+.more[open]>*+*{margin-top:14px}
+.pkg{padding:20px 18px;gap:12px}
+.pkg h3{font-size:24px}
+.pkg ul{font-size:14.5px}
+.pkgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-block:16px 6px;margin-top:0;scrollbar-width:none}
+.pkgs>.pkg{flex:0 0 84%;scroll-snap-align:start}
+.pkg:hover{transform:none}
+.swipe-hint{display:block;margin:6px 0 0;font-size:14px;font-weight:600;color:var(--mute);text-align:center}
+.terms div{grid-template-columns:1fr;gap:2px;padding:10px 0}
+.terms dd{font-size:14.5px;line-height:1.7}
+h3.mini{font-size:22px;margin-bottom:12px}
+#faq summary{padding-block:9px;font-size:15px}
+.area-p{font-size:15px}
+.area-t{margin:18px 0 10px;font-size:17px}
+.areas{gap:6px}
+.areas li,.areas.sv li{padding:4px 11px;font-size:13.5px}
+.cta p{margin:10px 0 18px;font-size:16px}
+.cta-grid{gap:26px}
+.contacts{grid-template-columns:1fr 1fr;gap:8px}
+.contacts li{min-width:0}
+.contacts li:nth-child(-n+2){grid-column:1/-1}
+.ct{padding:10px 12px;gap:10px;border-radius:14px}
+.ct i{width:36px;height:36px;border-radius:10px}
+.ct svg{width:18px;height:18px}
+.ct u{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -612,6 +673,7 @@ footer .brand img{height:40px}
     </article>
   </div>
 
+  <p class="swipe-hint" aria-hidden="true">اسحب لمشاهدة بقية الباقات ←</p>
   <p class="note">تحتاج مدة أخرى أو ميزانية مختلفة؟ <a href="#request" style="color:inherit">حدد ميزانيتك في النموذج</a> ونبني لك الباقة.</p>
 </div></section>
 
@@ -916,5 +978,16 @@ window.addEventListener("hashchange", toHash);
 if (location.hash) toHash();
 </script>
 
+<script>
+(function(){
+  if(!window.matchMedia||!window.matchMedia("(max-width:700px)").matches) return;
+  var f=document.getElementById("f"), d=document.getElementById("days"), n=document.getElementById("note"), w=f&&f.querySelector('input[name="wd"]');
+  if(!f||!d||!n||!w) return;
+  var box=document.createElement("details"); box.className="more";
+  var s=document.createElement("summary"); s.textContent="خيارات إضافية (اختياري)"; box.appendChild(s);
+  var two=d.closest(".two"); f.insertBefore(box,two);
+  box.appendChild(two); box.appendChild(w.closest("fieldset")); box.appendChild(n.closest("label"));
+})();
+</script>
 </body>
 </html>
